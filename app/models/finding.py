@@ -32,6 +32,10 @@ class Finding(BaseModel):
     title: str
     endpoint: str
     method: str
+    parameter: str | None = None
+    cwe_id: str | None = None
+    impact: str = ""
+    cvss_score: float | None = Field(default=None, ge=0, le=10)
     description: str = ""
     severity: FindingSeverity = FindingSeverity.MEDIUM
     confidence: str = "Medium"

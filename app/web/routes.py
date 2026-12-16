@@ -272,6 +272,10 @@ def inspect_target(target_id: str, db: Session = Depends(get_db)) -> dict[str, A
             title=finding.title,
             endpoint=finding.endpoint,
             method=finding.method,
+            parameter=finding.parameter,
+            cwe_id=finding.cwe_id,
+            impact=finding.impact,
+            cvss_score=finding.cvss_score,
             description=finding.description,
             severity=finding.severity.value,
             confidence=finding.confidence,
@@ -286,6 +290,108 @@ def inspect_target(target_id: str, db: Session = Depends(get_db)) -> dict[str, A
     return {
         "scan": _scan_json(scan),
         "findings": [finding.model_dump(mode="json") for finding in findings],
+        "reports": {
+            "json": f"/api/reports/{scan_id}/download?format=json",
+            "html": f"/api/reports/{scan_id}/download?format=html",
+        },
+    }
+
+
+@router.post("/targets/{target_id}/crawl", status_code=201)
+def crawl_target(
+    target_id: str,
+    max_urls: int | None = Query(default=None, ge=1, le=500),
+    max_depth: int | None = Query(default=None, ge=0, le=10),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    from app.database.models import EndpointRecord, FindingRecord, ScanRecord, TargetRecord
+    from app.discovery.crawler import CrawlConfig, crawl_application
+    from app.reports.generator import write_report
+
+    target = db.get(TargetRecord, target_id)
+    if target is None:
+        raise HTTPException(status_code=404, detail="Target not found")
+    settings = get_settings()
+    try:
+        base_url = validate_target_url(
+            target.base_url,
+            allowed_hosts=settings.allowed_target_hosts,
+        )
+        auth_headers = {}
+        if settings.scan_authorization:
+            auth_headers["Authorization"] = settings.scan_authorization
+        if settings.scan_cookie:
+            auth_headers["Cookie"] = settings.scan_cookie
+        result = crawl_application(
+            base_url,
+            config=CrawlConfig(
+                max_urls=max_urls if max_urls is not None else settings.crawl_max_urls,
+                max_depth=max_depth if max_depth is not None else settings.crawl_max_depth,
+                max_duration_seconds=settings.crawl_max_seconds,
+                allowed_hosts=settings.allowed_target_hosts,
+                headers=auth_headers,
+            ),
+        )
+    except ConfigurationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    current = {
+        (endpoint.method, endpoint.path): endpoint
+        for endpoint in db.scalars(
+            select(EndpointRecord).where(EndpointRecord.target_id == target_id)
+        )
+    }
+    for data in result.endpoints:
+        key = (data["method"], data["path"])
+        existing = current.get(key)
+        if existing is None:
+            db.add(EndpointRecord(target_id=target_id, **data))
+        elif existing.source == "suggested":
+            for name, value in data.items():
+                setattr(existing, name, value)
+
+    scan_id = str(uuid4())
+    json_name, html_name = write_report(
+        target={"name": target.name, "base_url": target.base_url},
+        scan_id=scan_id,
+        summary=result.summary,
+        findings=result.findings,
+    )
+    scan = ScanRecord(
+        id=scan_id,
+        target_id=target_id,
+        status="completed" if result.summary.get("scan_complete") else "incomplete",
+        summary=result.summary,
+        report_json=json_name,
+        report_html=html_name,
+    )
+    db.add(scan)
+    db.flush()
+    db.add_all(
+        FindingRecord(
+            id=finding.id,
+            scan_id=scan_id,
+            title=finding.title,
+            endpoint=finding.endpoint,
+            method=finding.method,
+            parameter=finding.parameter,
+            cwe_id=finding.cwe_id,
+            impact=finding.impact,
+            cvss_score=finding.cvss_score,
+            description=finding.description,
+            severity=finding.severity.value,
+            confidence=finding.confidence,
+            status=finding.status.value,
+            evidence=finding.evidence.model_dump(mode="json"),
+            remediation=finding.remediation,
+        )
+        for finding in result.findings
+    )
+    db.commit()
+    return {
+        "scan": _scan_json(scan),
+        "findings": [finding.model_dump(mode="json") for finding in result.findings],
+        "endpoints_discovered": result.endpoints,
         "reports": {
             "json": f"/api/reports/{scan_id}/download?format=json",
             "html": f"/api/reports/{scan_id}/download?format=html",
@@ -350,6 +456,10 @@ def review_target_inventory(target_id: str, db: Session = Depends(get_db)) -> di
             title=finding.title,
             endpoint=finding.endpoint,
             method=finding.method,
+            parameter=finding.parameter,
+            cwe_id=finding.cwe_id,
+            impact=finding.impact,
+            cvss_score=finding.cvss_score,
             description=finding.description,
             severity=finding.severity.value,
             confidence=finding.confidence,
@@ -431,6 +541,10 @@ async def analyze_har_capture(
             title=finding.title,
             endpoint=finding.endpoint,
             method=finding.method,
+            parameter=finding.parameter,
+            cwe_id=finding.cwe_id,
+            impact=finding.impact,
+            cvss_score=finding.cvss_score,
             description=finding.description,
             severity=finding.severity.value,
             confidence=finding.confidence,
@@ -553,6 +667,10 @@ def _finding_json(finding: Any) -> dict[str, Any]:
         "title": finding.title,
         "endpoint": finding.endpoint,
         "method": finding.method,
+        "parameter": finding.parameter,
+        "cwe_id": finding.cwe_id,
+        "impact": finding.impact,
+        "cvss_score": finding.cvss_score,
         "description": finding.description,
         "severity": finding.severity,
         "confidence": finding.confidence,

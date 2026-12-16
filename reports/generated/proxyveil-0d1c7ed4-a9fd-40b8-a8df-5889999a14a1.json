@@ -1,0 +1,1240 @@
+{
+  "report_id": "0d1c7ed4-a9fd-40b8-a8df-5889999a14a1",
+  "generated_at": "2026-12-16T11:48:33.147462+00:00",
+  "target": {
+    "name": "Local OWASP Juice Shop",
+    "base_url": "http://127.0.0.1:3000"
+  },
+  "summary": {
+    "mode": "bounded-passive-crawl",
+    "requests": 50,
+    "endpoints": 32,
+    "pages_discovered": 6,
+    "unique_urls": 85,
+    "discovered_urls": [
+      "http://127.0.0.1:3000/",
+      "http://127.0.0.1:3000/160",
+      "http://127.0.0.1:3000/20",
+      "http://127.0.0.1:3000/2fa/enter",
+      "http://127.0.0.1:3000/40",
+      "http://127.0.0.1:3000/about",
+      "http://127.0.0.1:3000/accounting",
+      "http://127.0.0.1:3000/address/create",
+      "http://127.0.0.1:3000/address/edit/",
+      "http://127.0.0.1:3000/address/main.js",
+      "http://127.0.0.1:3000/address/polyfills.js",
+      "http://127.0.0.1:3000/address/saved",
+      "http://127.0.0.1:3000/address/scripts.js",
+      "http://127.0.0.1:3000/address/select",
+      "http://127.0.0.1:3000/api-docs",
+      "http://127.0.0.1:3000/api-docs/openapi.json",
+      "http://127.0.0.1:3000/api-docs/swagger.json",
+      "http://127.0.0.1:3000/api/Addresss",
+      "http://127.0.0.1:3000/api/BasketItems",
+      "http://127.0.0.1:3000/api/Challenges",
+      "http://127.0.0.1:3000/api/Challenges/",
+      "http://127.0.0.1:3000/api/Feedbacks",
+      "http://127.0.0.1:3000/api/Products",
+      "http://127.0.0.1:3000/api/Quantitys",
+      "http://127.0.0.1:3000/api/Recycles",
+      "http://127.0.0.1:3000/api/SecurityAnswers",
+      "http://127.0.0.1:3000/api/SecurityQuestions",
+      "http://127.0.0.1:3000/api/Users",
+      "http://127.0.0.1:3000/application-configuration",
+      "http://127.0.0.1:3000/application-version",
+      "http://127.0.0.1:3000/basket",
+      "http://127.0.0.1:3000/chatbot",
+      "http://127.0.0.1:3000/coding-challenge",
+      "http://127.0.0.1:3000/complain",
+      "http://127.0.0.1:3000/contact",
+      "http://127.0.0.1:3000/dataerasure",
+      "http://127.0.0.1:3000/delivery-method",
+      "http://127.0.0.1:3000/deluxe-membership",
+      "http://127.0.0.1:3000/forgot-password",
+      "http://127.0.0.1:3000/login",
+      "http://127.0.0.1:3000/main.js",
+      "http://127.0.0.1:3000/nftMintListen",
+      "http://127.0.0.1:3000/nftUnlocked",
+      "http://127.0.0.1:3000/openapi.json",
+      "http://127.0.0.1:3000/openapi.yaml",
+      "http://127.0.0.1:3000/order-history",
+      "http://127.0.0.1:3000/photo-wall",
+      "http://127.0.0.1:3000/polyfills.js",
+      "http://127.0.0.1:3000/profile",
+      "http://127.0.0.1:3000/recycle",
+      "http://127.0.0.1:3000/register",
+      "http://127.0.0.1:3000/rest/admin",
+      "http://127.0.0.1:3000/rest/captcha",
+      "http://127.0.0.1:3000/rest/continue-code",
+      "http://127.0.0.1:3000/rest/continue-code-findIt",
+      "http://127.0.0.1:3000/rest/continue-code-findIt/apply/",
+      "http://127.0.0.1:3000/rest/continue-code-fixIt",
+      "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/",
+      "http://127.0.0.1:3000/rest/continue-code/apply/",
+      "http://127.0.0.1:3000/rest/country-mapping",
+      "http://127.0.0.1:3000/rest/deluxe-membership",
+      "http://127.0.0.1:3000/rest/products",
+      "http://127.0.0.1:3000/rest/repeat-notification",
+      "http://127.0.0.1:3000/rest/saveLoginIp",
+      "http://127.0.0.1:3000/rest/track-order",
+      "http://127.0.0.1:3000/rest/user/authentication-details/",
+      "http://127.0.0.1:3000/rest/user/change-password",
+      "http://127.0.0.1:3000/rest/user/login",
+      "http://127.0.0.1:3000/rest/user/reset-password",
+      "http://127.0.0.1:3000/rest/user/security-question",
+      "http://127.0.0.1:3000/rest/user/whoami",
+      "http://127.0.0.1:3000/rest/web3",
+      "http://127.0.0.1:3000/reviews",
+      "http://127.0.0.1:3000/robots.txt",
+      "http://127.0.0.1:3000/saved-payment-methods",
+      "http://127.0.0.1:3000/score-board",
+      "http://127.0.0.1:3000/scripts.js",
+      "http://127.0.0.1:3000/search",
+      "http://127.0.0.1:3000/sitemap.xml",
+      "http://127.0.0.1:3000/submitKey",
+      "http://127.0.0.1:3000/swagger.json",
+      "http://127.0.0.1:3000/swagger/v1/swagger.json",
+      "http://127.0.0.1:3000/wallet",
+      "http://127.0.0.1:3000/walletExploitAddress",
+      "http://127.0.0.1:3000/walletNFTVerify"
+    ],
+    "unvisited_urls": [
+      "http://127.0.0.1:3000/160",
+      "http://127.0.0.1:3000/20",
+      "http://127.0.0.1:3000/2fa/enter",
+      "http://127.0.0.1:3000/40",
+      "http://127.0.0.1:3000/about",
+      "http://127.0.0.1:3000/accounting",
+      "http://127.0.0.1:3000/address/create",
+      "http://127.0.0.1:3000/address/edit/",
+      "http://127.0.0.1:3000/address/main.js",
+      "http://127.0.0.1:3000/address/polyfills.js",
+      "http://127.0.0.1:3000/address/saved",
+      "http://127.0.0.1:3000/address/scripts.js",
+      "http://127.0.0.1:3000/application-version",
+      "http://127.0.0.1:3000/basket",
+      "http://127.0.0.1:3000/chatbot",
+      "http://127.0.0.1:3000/coding-challenge",
+      "http://127.0.0.1:3000/complain",
+      "http://127.0.0.1:3000/contact",
+      "http://127.0.0.1:3000/delivery-method",
+      "http://127.0.0.1:3000/deluxe-membership",
+      "http://127.0.0.1:3000/forgot-password",
+      "http://127.0.0.1:3000/login",
+      "http://127.0.0.1:3000/nftMintListen",
+      "http://127.0.0.1:3000/nftUnlocked",
+      "http://127.0.0.1:3000/order-history",
+      "http://127.0.0.1:3000/photo-wall",
+      "http://127.0.0.1:3000/profile",
+      "http://127.0.0.1:3000/recycle",
+      "http://127.0.0.1:3000/register",
+      "http://127.0.0.1:3000/saved-payment-methods",
+      "http://127.0.0.1:3000/score-board",
+      "http://127.0.0.1:3000/search",
+      "http://127.0.0.1:3000/submitKey",
+      "http://127.0.0.1:3000/walletExploitAddress",
+      "http://127.0.0.1:3000/walletNFTVerify"
+    ],
+    "urls_truncated": false,
+    "url_statuses": [
+      {
+        "url": "http://127.0.0.1:3000/",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/address/select",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api-docs",
+        "status_code": 301
+      },
+      {
+        "url": "http://127.0.0.1:3000/api-docs/openapi.json",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api-docs/swagger.json",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Addresss",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/BasketItems",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Challenges",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Challenges/",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Feedbacks",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Products",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Quantitys",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Recycles",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/SecurityAnswers",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/SecurityQuestions",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Users",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/application-configuration",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/dataerasure",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/main.js",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/openapi.json",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/openapi.yaml",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/polyfills.js",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/admin",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/captcha",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code-findIt",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code-findIt/apply/",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code-fixIt",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code/apply/",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/country-mapping",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/deluxe-membership",
+        "status_code": 400
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/products",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/repeat-notification",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/saveLoginIp",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/track-order",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/authentication-details/",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/change-password",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/login",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/reset-password",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/security-question",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/whoami",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/web3",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/reviews",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/robots.txt",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/scripts.js",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/sitemap.xml",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/swagger.json",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/swagger/v1/swagger.json",
+        "status_code": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/wallet",
+        "status_code": 200
+      }
+    ],
+    "inaccessible_routes": [
+      {
+        "url": "http://127.0.0.1:3000/api/Addresss",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/BasketItems",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/SecurityAnswers",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/api/Users",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/dataerasure",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/admin",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code-findIt/apply/",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/continue-code/apply/",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/country-mapping",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/deluxe-membership",
+        "status_code": 400
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/products",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/saveLoginIp",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/track-order",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/authentication-details/",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/change-password",
+        "status_code": 401
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/login",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/reset-password",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/user/security-question",
+        "status_code": 500
+      },
+      {
+        "url": "http://127.0.0.1:3000/rest/web3",
+        "status_code": 500
+      }
+    ],
+    "urls_visited": 50,
+    "urls_successfully_requested": 50,
+    "request_failures": 0,
+    "timed_out_requests": 0,
+    "retries": 0,
+    "concurrency": 1,
+    "api_endpoints_discovered": 32,
+    "endpoint_inventory": [
+      {
+        "method": "GET",
+        "path": "/api/Addresss",
+        "source": "crawl",
+        "auth_required": true,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/BasketItems",
+        "source": "crawl",
+        "auth_required": true,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/Challenges",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/Challenges/",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/Feedbacks",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/Products",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/Quantitys",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/Recycles",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/SecurityAnswers",
+        "source": "crawl",
+        "auth_required": true,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/SecurityQuestions",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/Users",
+        "source": "crawl",
+        "auth_required": true,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/admin",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/captcha",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/continue-code",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/continue-code-findIt",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/continue-code-findIt/apply/",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/continue-code-fixIt",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/continue-code-fixIt/apply/",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/continue-code/apply/",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/country-mapping",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/deluxe-membership",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/products",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/repeat-notification",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/saveLoginIp",
+        "source": "crawl",
+        "auth_required": true,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/track-order",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/user/authentication-details/",
+        "source": "crawl",
+        "auth_required": true,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/user/change-password",
+        "source": "crawl",
+        "auth_required": true,
+        "query_parameters": [
+          {
+            "name": "current",
+            "required": false,
+            "type": "unknown"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/rest/user/login",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/user/reset-password",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/user/security-question",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": [
+          {
+            "name": "email",
+            "required": false,
+            "type": "unknown"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/rest/user/whoami",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      },
+      {
+        "method": "GET",
+        "path": "/rest/web3",
+        "source": "crawl",
+        "auth_required": false,
+        "query_parameters": []
+      }
+    ],
+    "endpoints_truncated": false,
+    "api_gets_tested": 32,
+    "parameters_discovered": 2,
+    "parameters": [
+      {
+        "location": "http://127.0.0.1:3000/rest/user/change-password",
+        "name": "current"
+      },
+      {
+        "location": "http://127.0.0.1:3000/rest/user/security-question",
+        "name": "email"
+      }
+    ],
+    "parameters_truncated": false,
+    "forms_discovered": 0,
+    "forms": [],
+    "forms_truncated": false,
+    "form_fields_examined": 0,
+    "spa_routes_discovered": 37,
+    "spa_routes": [
+      "http://127.0.0.1:3000/160",
+      "http://127.0.0.1:3000/20",
+      "http://127.0.0.1:3000/2fa/enter",
+      "http://127.0.0.1:3000/40",
+      "http://127.0.0.1:3000/about",
+      "http://127.0.0.1:3000/accounting",
+      "http://127.0.0.1:3000/address/create",
+      "http://127.0.0.1:3000/address/edit/",
+      "http://127.0.0.1:3000/address/saved",
+      "http://127.0.0.1:3000/address/select",
+      "http://127.0.0.1:3000/application-configuration",
+      "http://127.0.0.1:3000/application-version",
+      "http://127.0.0.1:3000/basket",
+      "http://127.0.0.1:3000/chatbot",
+      "http://127.0.0.1:3000/coding-challenge",
+      "http://127.0.0.1:3000/complain",
+      "http://127.0.0.1:3000/contact",
+      "http://127.0.0.1:3000/dataerasure",
+      "http://127.0.0.1:3000/delivery-method",
+      "http://127.0.0.1:3000/deluxe-membership",
+      "http://127.0.0.1:3000/forgot-password",
+      "http://127.0.0.1:3000/login",
+      "http://127.0.0.1:3000/nftMintListen",
+      "http://127.0.0.1:3000/nftUnlocked",
+      "http://127.0.0.1:3000/order-history",
+      "http://127.0.0.1:3000/photo-wall",
+      "http://127.0.0.1:3000/profile",
+      "http://127.0.0.1:3000/recycle",
+      "http://127.0.0.1:3000/register",
+      "http://127.0.0.1:3000/reviews",
+      "http://127.0.0.1:3000/saved-payment-methods",
+      "http://127.0.0.1:3000/score-board",
+      "http://127.0.0.1:3000/search",
+      "http://127.0.0.1:3000/submitKey",
+      "http://127.0.0.1:3000/wallet",
+      "http://127.0.0.1:3000/walletExploitAddress",
+      "http://127.0.0.1:3000/walletNFTVerify"
+    ],
+    "authenticated_endpoints_tested": 0,
+    "unauthenticated_endpoints_tested": 32,
+    "auth_required_endpoints_observed": 7,
+    "auth_mode": "unauthenticated",
+    "javascript_files": 6,
+    "openapi_candidates": 7,
+    "checks_executed": [
+      "CORS response policy",
+      "browser security headers",
+      "cookie security attributes",
+      "rate-limit header observation",
+      "sensitive response property names",
+      "verbose server-error signature"
+    ],
+    "checks_skipped": [
+      "SQLi, XSS, path traversal, open redirect, and SSRF verification (active payloads disabled)",
+      "BOLA/IDOR, broken function authorization, and mass assignment (requires controlled role/object comparisons)",
+      "Login workflows, session expiry, and multi-account comparison (not configured)",
+      "POST/PUT/PATCH/DELETE and form submission (state-changing)",
+      "File upload and CSRF execution checks (require state-changing requests)",
+      "CORS preflight and origin-reflection checks (no OPTIONS request or Origin header sent)",
+      "Rate-limit enforcement verification (only passive rate-limit headers are recorded)"
+    ],
+    "crawl_errors": [],
+    "truncated": true,
+    "depth_limited_urls": 0,
+    "max_urls": 50,
+    "max_depth": 3,
+    "max_duration_seconds": 120,
+    "time_limit_reached": false,
+    "duration_seconds": 2.036,
+    "coverage_percent": 58.8,
+    "assessment_checks_coverage_percent": 100.0,
+    "scan_complete": false,
+    "coverage_note": "URL coverage is successful requests divided by discovered URLs. Overall scan remains incomplete whenever checks are skipped or routes fail.",
+    "rate_limit_observations": {
+      "http://127.0.0.1:3000/": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/robots.txt": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/sitemap.xml": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api-docs": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api-docs/openapi.json": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api-docs/swagger.json": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/openapi.json": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/openapi.yaml": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/swagger.json": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/swagger/v1/swagger.json": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/polyfills.js": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/scripts.js": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/main.js": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/Addresss": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/user/authentication-details/": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/saveLoginIp": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/user/change-password": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/user/reset-password": {
+        "limit": "100",
+        "remaining": "99",
+        "reset": "1797422012",
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/user/login": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/continue-code-findIt/apply/": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/Quantitys": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/SecurityAnswers": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/Challenges/": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/country-mapping": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/captcha": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/continue-code": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/admin": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/Products": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/web3": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/continue-code/apply/": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/Users": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/SecurityQuestions": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/repeat-notification": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/Challenges": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/continue-code-findIt": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/user/whoami": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/track-order": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/Feedbacks": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/continue-code-fixIt": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/deluxe-membership": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/BasketItems": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/api/Recycles": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/user/security-question": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/rest/products": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/wallet": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/address/select": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/dataerasure": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/application-configuration": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      },
+      "http://127.0.0.1:3000/reviews": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "retry_after": null
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "4b4daa7d-3009-4d1a-8147-1acf71f38f0c",
+      "title": "Missing browser security headers",
+      "endpoint": "http://127.0.0.1:3000/",
+      "method": "GET",
+      "parameter": null,
+      "cwe_id": "CWE-693",
+      "impact": "Weak browser-side protections may increase the impact of other client-side issues.",
+      "cvss_score": null,
+      "description": "The response did not include: content-security-policy, referrer-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/"
+        },
+        "response": {
+          "status_code": 200,
+          "missing_headers": [
+            "content-security-policy",
+            "referrer-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T11:48:31.123844Z"
+    },
+    {
+      "id": "37622c5b-9d57-421b-a271-3d3172ba3edb",
+      "title": "Missing browser security headers",
+      "endpoint": "http://127.0.0.1:3000/wallet",
+      "method": "GET",
+      "parameter": null,
+      "cwe_id": "CWE-693",
+      "impact": "Weak browser-side protections may increase the impact of other client-side issues.",
+      "cvss_score": null,
+      "description": "The response did not include: content-security-policy, referrer-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/wallet"
+        },
+        "response": {
+          "status_code": 200,
+          "missing_headers": [
+            "content-security-policy",
+            "referrer-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T11:48:32.957085Z"
+    },
+    {
+      "id": "9fb1e529-ec32-4227-b3f8-9e573ede0aeb",
+      "title": "Missing browser security headers",
+      "endpoint": "http://127.0.0.1:3000/address/select",
+      "method": "GET",
+      "parameter": null,
+      "cwe_id": "CWE-693",
+      "impact": "Weak browser-side protections may increase the impact of other client-side issues.",
+      "cvss_score": null,
+      "description": "The response did not include: content-security-policy, referrer-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/address/select"
+        },
+        "response": {
+          "status_code": 200,
+          "missing_headers": [
+            "content-security-policy",
+            "referrer-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T11:48:32.990467Z"
+    },
+    {
+      "id": "ad091ea0-916f-4522-bf63-9eea672b7c89",
+      "title": "Missing browser security headers",
+      "endpoint": "http://127.0.0.1:3000/dataerasure",
+      "method": "GET",
+      "parameter": null,
+      "cwe_id": "CWE-693",
+      "impact": "Weak browser-side protections may increase the impact of other client-side issues.",
+      "cvss_score": null,
+      "description": "The response did not include: content-security-policy, referrer-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/dataerasure"
+        },
+        "response": {
+          "status_code": 500,
+          "missing_headers": [
+            "content-security-policy",
+            "referrer-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T11:48:33.025516Z"
+    },
+    {
+      "id": "d9b943cd-9003-4b3e-911a-2e6b22047bff",
+      "title": "Missing browser security headers",
+      "endpoint": "http://127.0.0.1:3000/application-configuration",
+      "method": "GET",
+      "parameter": null,
+      "cwe_id": "CWE-693",
+      "impact": "Weak browser-side protections may increase the impact of other client-side issues.",
+      "cvss_score": null,
+      "description": "The response did not include: content-security-policy, referrer-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/application-configuration"
+        },
+        "response": {
+          "status_code": 200,
+          "missing_headers": [
+            "content-security-policy",
+            "referrer-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T11:48:33.063512Z"
+    },
+    {
+      "id": "48ba788c-0014-4abb-a5de-cc6e72cf7cd9",
+      "title": "Missing browser security headers",
+      "endpoint": "http://127.0.0.1:3000/reviews",
+      "method": "GET",
+      "parameter": null,
+      "cwe_id": "CWE-693",
+      "impact": "Weak browser-side protections may increase the impact of other client-side issues.",
+      "cvss_score": null,
+      "description": "The response did not include: content-security-policy, referrer-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/reviews"
+        },
+        "response": {
+          "status_code": 200,
+          "missing_headers": [
+            "content-security-policy",
+            "referrer-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T11:48:33.140970Z"
+    }
+  ]
+}

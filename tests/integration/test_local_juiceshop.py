@@ -12,7 +12,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def test_local_juiceshop_read_only_inspection_writes_reports():
+def test_local_juiceshop_bounded_crawl_writes_coverage_report():
     with TestClient(app) as client:
         response = client.post(
             "/api/targets",
@@ -38,3 +38,30 @@ def test_local_juiceshop_read_only_inspection_writes_reports():
         assert report["summary"]["requests"] == 1
         assert "must-not-be-saved" not in json.dumps(report)
         assert "assessment report" in html_response.text.lower()
+
+        crawl_response = client.post(
+            f"/api/targets/{target['id']}/crawl",
+            params={"max_urls": 50, "max_depth": 3},
+        )
+        assert crawl_response.status_code == 201, crawl_response.text
+        crawl = crawl_response.json()
+        coverage = crawl["scan"]["summary"]
+        assert crawl["scan"]["status"] == "incomplete"
+        assert coverage["mode"] == "bounded-passive-crawl"
+        assert coverage["requests"] <= 50
+        assert coverage["pages_discovered"] >= 1
+        assert coverage["javascript_files"] >= 1
+        assert coverage["spa_routes_discovered"] >= 1
+        assert coverage["api_endpoints_discovered"] >= 1
+        assert coverage["parameters_discovered"] >= 1
+        assert coverage["urls_successfully_requested"] <= coverage["requests"]
+        assert coverage["request_failures"] <= len(coverage["crawl_errors"])
+        assert 0 <= coverage["coverage_percent"] <= 100
+        assert 0 <= coverage["assessment_checks_coverage_percent"] <= 100
+        assert coverage["scan_complete"] is False
+        assert coverage["auth_mode"] == "unauthenticated"
+        assert coverage["checks_executed"]
+        assert "POST/PUT/PATCH/DELETE" in " ".join(coverage["checks_skipped"])
+        crawl_report = client.get(crawl["reports"]["json"])
+        assert crawl_report.status_code == 200
+        assert crawl_report.json()["summary"]["coverage_percent"] == coverage["coverage_percent"]
