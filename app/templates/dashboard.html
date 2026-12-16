@@ -71,7 +71,7 @@
 
       <section class="view" id="view-targets">
         <div class="page-heading"><div><div class="eyebrow">SCOPE MANAGEMENT</div><h1>Targets<span class="heading-dot">.</span></h1><p class="subheading">Loopback is enabled by default; external HTTPS hosts require an exact configured allowlist entry.</p></div><button class="button button-primary" data-action="add-target">＋ Add a target</button></div>
-        <section class="panel"><div class="panel-heading"><div><h2>Registered targets</h2><p>Crawl performs bounded same-origin GET discovery; it never submits forms or mutates state.</p></div><span class="scope-tag"><i></i> Scoped targets</span></div><div id="target-list" class="target-list"><div class="empty-state">Loading targets…</div></div></section>
+        <section class="panel"><div class="panel-heading"><div><h2>Registered targets</h2><p>Import a spec or run a passive inspection</p></div><span class="scope-tag"><i></i> Scoped targets</span></div><div id="target-list" class="target-list"><div class="empty-state">Loading targets…</div></div></section>
       </section>
 
       <section class="view" id="view-endpoints">
@@ -89,7 +89,7 @@
 
       <section class="view" id="view-activity">
         <div class="page-heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1>Scan history<span class="heading-dot">.</span></h1><p class="subheading">A clear record of every passive inspection.</p></div></div>
-        <section class="panel"><div class="panel-heading"><div><h2>Recent runs</h2><p>Inspections request the root once; crawls are bounded same-origin GETs.</p></div></div><div id="history-list" class="activity-list"><div class="empty-state">No inspections completed.</div></div></section>
+        <section class="panel"><div class="panel-heading"><div><h2>Recent runs</h2><p>Each run sends one GET request to the target root</p></div></div><div id="history-list" class="activity-list"><div class="empty-state">No inspections completed.</div></div></section>
       </section>
 
       <section class="view" id="view-reports">
@@ -101,7 +101,7 @@
         <div class="page-heading"><div><div class="eyebrow">WORKSPACE</div><h1>Configuration<span class="heading-dot">.</span></h1><p class="subheading">Local defaults and safe operating boundaries.</p></div></div>
         <section class="panel settings-panel">
           <div class="setting-row"><div><strong>Assessment scope</strong><p>Loopback is allowed. External targets require exact-host allowlisting, HTTPS, and public DNS resolution.</p></div><span class="setting-value"><i></i> Enforced</span></div>
-          <div class="setting-row"><div><strong>Inspection and crawl modes</strong><p>Inspect sends one GET. Crawl follows same-origin links and known discovery locations with URL/depth caps; forms are never submitted.</p></div><span class="setting-value"><i></i> Bounded</span></div>
+          <div class="setting-row"><div><strong>Inspection mode</strong><p>One GET request to the registered base URL; redirects are not followed.</p></div><span class="setting-value"><i></i> Passive</span></div>
           <div class="setting-row"><div><strong>Evidence handling</strong><p>Secret-like keys are redacted; response body values are excluded from reports.</p></div><span class="setting-value"><i></i> Redacted</span></div>
           <div class="setting-row"><div><strong>Report storage</strong><p>Generated artifacts are written to <code>reports/generated/</code>.</p></div><span class="setting-value">Local files</span></div>
           <div class="setting-row"><div><strong>App version</strong><p>ProxyVeil foundation · staged roadmap surfaces included</p></div><span class="version-tag">v0.1.0</span></div>

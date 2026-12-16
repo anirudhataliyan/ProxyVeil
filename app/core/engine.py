@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Mapping
 
 import httpx
@@ -43,26 +43,14 @@ class HTTPResponse:
     headers: dict[str, str]
     body: Any
     elapsed_seconds: float
-    cookie_flags: list[dict[str, bool | str | None]] = field(default_factory=list)
 
 
 class HTTPRequestEngine:
     """Small, safe httpx wrapper for all future ProxyVeil modules."""
 
-    def __init__(
-        self,
-        timeout: float | None = None,
-        max_response_bytes: int | None = None,
-    ) -> None:
+    def __init__(self, timeout: float | None = None) -> None:
         settings = get_settings()
         self.timeout = timeout if timeout is not None else settings.request_timeout
-        self.max_response_bytes = (
-            max_response_bytes
-            if max_response_bytes is not None
-            else settings.max_response_body_bytes
-        )
-        if self.max_response_bytes < 1:
-            raise ValueError("max_response_bytes must be positive")
 
     async def request_async(
         self,
@@ -84,31 +72,29 @@ class HTTPRequestEngine:
                 trust_env=False,
                 transport=transport,
             ) as client:
-                async with client.stream(
+                response = await client.request(
                     method,
                     url,
                     headers=headers,
                     params=params,
                     json=json,
                     content=content,
-                ) as response:
-                    body_bytes = await self._read_async_body(response)
-                    status_code = response.status_code
-                    response_headers = dict(response.headers)
-                    set_cookie_headers = response.headers.get_list("set-cookie")
-                    request = response.request
+                )
         except httpx.HTTPError as exc:
             logger.warning("HTTP request failed: %s %s", method.upper(), url)
             raise HTTPRequestError(f"HTTP request failed for {method.upper()} {url}") from exc
 
-        body = self._decode_body(body_bytes, response_headers, request)
+        body: Any
+        try:
+            body = response.json()
+        except ValueError:
+            body = response.text
 
         return HTTPResponse(
-            status_code=status_code,
-            headers=redact(response_headers),
+            status_code=response.status_code,
+            headers=redact(dict(response.headers)),
             body=redact(body),
             elapsed_seconds=_elapsed_seconds(response),
-            cookie_flags=_cookie_security_flags(set_cookie_headers),
         )
 
     def request(
@@ -131,87 +117,26 @@ class HTTPRequestEngine:
                 trust_env=False,
                 transport=transport,
             ) as client:
-                with client.stream(
+                response = client.request(
                     method,
                     url,
                     headers=headers,
                     params=params,
                     json=json,
                     content=content,
-                ) as response:
-                    body_bytes = self._read_body(response)
-                    status_code = response.status_code
-                    response_headers = dict(response.headers)
-                    set_cookie_headers = response.headers.get_list("set-cookie")
-                    request = response.request
+                )
         except httpx.HTTPError as exc:
             logger.warning("HTTP request failed: %s %s", method.upper(), url)
             raise HTTPRequestError(f"HTTP request failed for {method.upper()} {url}") from exc
 
-        body = self._decode_body(body_bytes, response_headers, request)
+        try:
+            body = response.json()
+        except ValueError:
+            body = response.text
 
         return HTTPResponse(
-            status_code=status_code,
-            headers=redact(response_headers),
+            status_code=response.status_code,
+            headers=redact(dict(response.headers)),
             body=redact(body),
             elapsed_seconds=_elapsed_seconds(response),
-            cookie_flags=_cookie_security_flags(set_cookie_headers),
         )
-
-    def _read_body(self, response: httpx.Response) -> bytes:
-        body = bytearray()
-        for chunk in response.iter_bytes():
-            if len(body) + len(chunk) > self.max_response_bytes:
-                raise HTTPRequestError("HTTP response exceeded the configured size limit")
-            body.extend(chunk)
-        return bytes(body)
-
-    async def _read_async_body(self, response: httpx.Response) -> bytes:
-        body = bytearray()
-        async for chunk in response.aiter_bytes():
-            if len(body) + len(chunk) > self.max_response_bytes:
-                raise HTTPRequestError("HTTP response exceeded the configured size limit")
-            body.extend(chunk)
-        return bytes(body)
-
-    @staticmethod
-    def _decode_body(
-        body_bytes: bytes,
-        headers: Mapping[str, str],
-        request: httpx.Request,
-    ) -> Any:
-        decoded_headers = {
-            name: value
-            for name, value in headers.items()
-            if name.lower() not in {"content-encoding", "content-length", "transfer-encoding"}
-        }
-        response = httpx.Response(200, headers=decoded_headers, content=body_bytes, request=request)
-        try:
-            return response.json()
-        except ValueError:
-            return response.text
-
-
-def _cookie_security_flags(
-    cookie_values: list[str],
-) -> list[dict[str, bool | str | None]]:
-    results: list[dict[str, bool | str | None]] = []
-    for cookie in cookie_values:
-        attributes = {
-            part.strip().split("=", maxsplit=1)[0].lower(): (
-                part.strip().split("=", maxsplit=1)[1]
-                if "=" in part
-                else None
-            )
-            for part in cookie.split(";")[1:]
-            if part.strip()
-        }
-        same_site = attributes.get("samesite")
-        results.append(
-            {
-                "secure": "secure" in attributes,
-                "http_only": "httponly" in attributes,
-                "same_site": str(same_site).lower() if same_site is not None else None,
-            }
-        )
-    return results

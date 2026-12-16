@@ -63,11 +63,6 @@ function makeTargetRow(target, compact = false) {
     status.textContent = "In scope";
     const actions = document.createElement("div");
     actions.className = "row-actions";
-    const crawl = document.createElement("button");
-    crawl.className = "mini-button scan";
-    crawl.textContent = "Crawl";
-    crawl.title = "Bounded, same-origin GET crawl; no forms or writes";
-    crawl.addEventListener("click", () => crawlTarget(target.id, crawl));
     const inspect = document.createElement("button");
     inspect.className = "mini-button scan";
     inspect.textContent = "Inspect";
@@ -76,7 +71,7 @@ function makeTargetRow(target, compact = false) {
     importButton.className = "mini-button";
     importButton.textContent = "Import spec";
     importButton.addEventListener("click", () => openImport(target.id));
-    actions.append(importButton, inspect, crawl);
+    actions.append(importButton, inspect);
     row.append(status, actions);
   }
   return row;
@@ -87,16 +82,13 @@ function makeActivityItem(scan, targetName = "Target") {
   row.className = "activity-item";
   const marker = document.createElement("div");
   marker.className = "activity-marker";
-  marker.textContent = scan.status === "incomplete" ? "!" : "✓";
+  marker.textContent = "✓";
   const copy = document.createElement("div");
   copy.className = "activity-copy";
   const title = document.createElement("strong");
-  const isCrawl = scan.summary?.mode === "bounded-passive-crawl";
-  title.textContent = `${targetName} · ${isCrawl ? "bounded crawl" : "read-only inspection"}`;
+  title.textContent = `${targetName} · read-only inspection`;
   const status = document.createElement("small");
-  status.textContent = isCrawl
-    ? `${scan.summary?.urls_visited ?? 0}/${scan.summary?.unique_urls ?? 0} URLs · ${scan.summary?.api_endpoints_discovered ?? 0} API routes · ${scan.summary?.requests ?? 0} GETs`
-    : `${scan.summary?.http_status ?? "—"} response · ${scan.summary?.requests ?? 0} request`;
+  status.textContent = `${scan.summary?.http_status ?? "—"} response · ${scan.summary?.requests ?? 0} request`;
   copy.append(title, status);
   const time = document.createElement("span");
   time.className = "activity-time";
@@ -210,7 +202,7 @@ async function loadEndpoints() {
       sourceBadge.className = `source-badge ${endpoint.source}`;
       sourceBadge.textContent = endpoint.source === "openapi"
         ? "OpenAPI"
-        : endpoint.source === "custom" ? "Custom" : endpoint.source === "crawl" ? "Crawl" : "Suggested";
+        : endpoint.source === "custom" ? "Custom" : "Suggested";
       source.append(sourceBadge);
       const auth = document.createElement("td");
       auth.className = "auth-badge";
@@ -255,37 +247,12 @@ async function loadFindings() {
       description.textContent = finding.description;
       const meta = document.createElement("div");
       meta.className = "finding-meta";
-      const metadata = [
-        finding.method + " " + finding.endpoint,
-        finding.parameter ? `Parameter: ${finding.parameter}` : null,
-        finding.cwe_id,
-        finding.cvss_score == null ? null : `CVSS ${finding.cvss_score}`,
-        `${finding.confidence} confidence`,
-        finding.status,
-      ].filter(Boolean);
-      metadata.forEach((item) => {
+      [finding.method + " " + finding.endpoint, `${finding.confidence} confidence`, finding.status].forEach((item) => {
         const span = document.createElement("span");
         span.textContent = item;
         meta.append(span);
       });
       main.append(title, description, meta);
-      if (finding.impact) {
-        const impact = document.createElement("p");
-        impact.textContent = `Impact: ${finding.impact}`;
-        main.append(impact);
-      }
-      if (finding.remediation) {
-        const remediation = document.createElement("p");
-        remediation.textContent = `Remediation: ${finding.remediation}`;
-        main.append(remediation);
-      }
-      const evidence = document.createElement("details");
-      const summary = document.createElement("summary");
-      summary.textContent = "Sanitized evidence";
-      const evidenceText = document.createElement("pre");
-      evidenceText.textContent = JSON.stringify(finding.evidence, null, 2);
-      evidence.append(summary, evidenceText);
-      main.append(evidence);
       card.append(mark, main);
       list.append(card);
     });
@@ -314,11 +281,7 @@ async function loadReports() {
       const name = document.createElement("strong");
       name.textContent = report.target_name;
       const meta = document.createElement("small");
-      const summary = report.summary || {};
-      const detail = summary.mode === "bounded-passive-crawl"
-        ? `${summary.urls_visited ?? 0}/${summary.unique_urls ?? 0} URLs · ${summary.api_endpoints_discovered ?? 0} API routes`
-        : `${summary.http_status ?? "—"} status`;
-      meta.textContent = `${new Date(report.started_at).toLocaleString()} · ${detail} · reports/generated/`;
+      meta.textContent = `${new Date(report.started_at).toLocaleString()} · ${report.summary?.http_status ?? "—"} status · reports/generated/`;
       main.append(name, meta);
       const links = document.createElement("div");
       links.className = "report-links";
@@ -345,24 +308,6 @@ async function inspectTarget(id, button) {
   try {
     const result = await api(`/api/targets/${id}/inspect`, { method: "POST" });
     toast(`Inspection saved · HTTP ${result.scan.summary.http_status}`);
-    await refreshDashboard();
-    await loadFindings();
-  } catch (error) {
-    toast(error.message, true);
-  } finally {
-    button.disabled = false;
-    button.textContent = original;
-  }
-}
-
-async function crawlTarget(id, button) {
-  button.disabled = true;
-  const original = button.textContent;
-  button.textContent = "Crawling…";
-  try {
-    const result = await api(`/api/targets/${encodeURIComponent(id)}/crawl`, { method: "POST" });
-    const summary = result.scan.summary;
-    toast(`Crawl saved · ${summary.urls_visited}/${summary.unique_urls} URLs · ${summary.api_endpoints_discovered} API routes`);
     await refreshDashboard();
     await loadFindings();
   } catch (error) {

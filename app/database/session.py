@@ -37,26 +37,6 @@ def init_db() -> None:
     from app.discovery.suggestions import suggestion_endpoints
 
     Base.metadata.create_all(bind=engine)
-    finding_columns = {
-        column["name"] for column in inspect(engine).get_columns("findings")
-    }
-    finding_migrations = {
-        "parameter": "VARCHAR(255)",
-        "cwe_id": "VARCHAR(16)",
-        "impact": "TEXT NOT NULL DEFAULT ''",
-        "cvss_score": "FLOAT",
-    }
-    missing_finding_columns = {
-        name: definition
-        for name, definition in finding_migrations.items()
-        if name not in finding_columns
-    }
-    if missing_finding_columns:
-        with engine.begin() as connection:
-            for name, definition in missing_finding_columns.items():
-                connection.execute(
-                    text(f"ALTER TABLE findings ADD COLUMN {name} {definition}")
-                )
     columns = {column["name"] for column in inspect(engine).get_columns("endpoints")}
     if "source" not in columns:
         with engine.begin() as connection:

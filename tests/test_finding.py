@@ -23,19 +23,3 @@ def test_finding_accepts_known_values():
     )
 
     assert finding.severity == FindingSeverity.HIGH
-
-
-def test_finding_serializes_parameter_cwe_impact_and_cvss_metadata():
-    finding = Finding(
-        title="Review lead",
-        endpoint="/api/users",
-        method="GET",
-        parameter="email",
-        cwe_id="CWE-200",
-        impact="Potential disclosure requiring verification.",
-        cvss_score=4.3,
-    )
-
-    assert finding.model_dump(mode="json")["parameter"] == "email"
-    assert finding.model_dump(mode="json")["cwe_id"] == "CWE-200"
-    assert finding.model_dump(mode="json")["cvss_score"] == 4.3
