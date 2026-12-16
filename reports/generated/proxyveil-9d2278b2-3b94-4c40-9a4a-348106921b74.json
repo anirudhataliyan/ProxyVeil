@@ -1,0 +1,51 @@
+{
+  "report_id": "9d2278b2-3b94-4c40-9a4a-348106921b74",
+  "generated_at": "2026-12-16T10:37:26.726681+00:00",
+  "target": {
+    "name": "Captured API",
+    "base_url": "http://127.0.0.1:3000"
+  },
+  "summary": {
+    "requests": 0,
+    "observed_requests": 1,
+    "endpoints": 1,
+    "status_counts": {
+      "200": 1
+    },
+    "rate_limit_observations": 0,
+    "capture_duration_seconds": null,
+    "mode": "offline-har-analysis",
+    "note": "The captured archive was analyzed locally; no target requests were sent and credential or response values were not stored."
+  },
+  "findings": [
+    {
+      "id": "7cdaa868-7bda-428d-92d9-1c1d7bd77bbb",
+      "title": "Sensitive response property observed",
+      "endpoint": "/api/users/{id}",
+      "method": "GET",
+      "description": "A response field name may contain sensitive data: email. Values were discarded.",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "status_code": 200,
+          "source": "uploaded HAR; values and credentials discarded",
+          "field_paths": [
+            "email"
+          ],
+          "observations": [
+            {
+              "field_paths": [
+                "access_token"
+              ]
+            }
+          ]
+        }
+      },
+      "remediation": "Confirm the caller is authorized to receive this property and avoid returning secrets or unnecessary personal data.",
+      "created_at": "2026-12-16T10:37:26.724887Z"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "report_id": "d406972a-ba3e-4555-bcf3-eec17816ff8a",
+  "generated_at": "2026-12-16T10:49:47.872736+00:00",
+  "target": {
+    "name": "http://127.0.0.1:3000/#/",
+    "base_url": "http://127.0.0.1:3000"
+  },
+  "summary": {
+    "requests": 1,
+    "endpoints": 14,
+    "http_status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "rate_limit_headers": {
+      "limit": null,
+      "remaining": null,
+      "reset": null,
+      "retry_after": null
+    },
+    "mode": "passive-read-only"
+  },
+  "findings": [
+    {
+      "id": "b4bb506c-cffc-4f6e-9e72-cf6dc607dca7",
+      "title": "Missing browser security headers",
+      "endpoint": "http://127.0.0.1:3000/",
+      "method": "GET",
+      "description": "The response did not include: content-security-policy, strict-transport-security, referrer-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/"
+        },
+        "response": {
+          "status_code": 200,
+          "missing_headers": [
+            "content-security-policy",
+            "strict-transport-security",
+            "referrer-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T10:49:47.869364Z"
+    }
+  ]
+}

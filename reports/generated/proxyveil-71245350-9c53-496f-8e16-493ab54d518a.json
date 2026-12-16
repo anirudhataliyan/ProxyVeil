@@ -1,0 +1,197 @@
+{
+  "report_id": "71245350-9c53-496f-8e16-493ab54d518a",
+  "generated_at": "2026-12-16T11:08:09.124100+00:00",
+  "target": {
+    "name": "https://pentest-ground.com:9000/",
+    "base_url": "https://pentest-ground.com:9000"
+  },
+  "summary": {
+    "requests": 0,
+    "endpoints": 9,
+    "observations": 9,
+    "mode": "openapi-static-review",
+    "note": "Review prompts only; no target requests were sent and no vulnerability was confirmed."
+  },
+  "findings": [
+    {
+      "id": "b2ae28fb-d273-4bef-9a05-78fb26323efb",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/",
+      "method": "GET",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "get_description",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.123526Z"
+    },
+    {
+      "id": "1b8bc86c-f2e7-425a-a851-b0dab4c20229",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/eval",
+      "method": "GET",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "evaluate_str",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.123631Z"
+    },
+    {
+      "id": "04001513-df58-44e8-9e1d-e76393253e50",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/help",
+      "method": "GET",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "get_help",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.123683Z"
+    },
+    {
+      "id": "8ede60f5-72bb-46ad-aa83-21411e7fb43d",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/search",
+      "method": "POST",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "search",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.123750Z"
+    },
+    {
+      "id": "acb8c697-d419-4321-bca5-1a83a31c220d",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/tokens",
+      "method": "POST",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "get_token",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.123805Z"
+    },
+    {
+      "id": "dc13f097-dd6d-4839-b580-2d3b11438c38",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/uptime/{flag}",
+      "method": "GET",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "display_uptime_flag",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.123871Z"
+    },
+    {
+      "id": "a791408a-a47f-462a-8245-07fa6e61929d",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/user",
+      "method": "POST",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "create_user",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.123951Z"
+    },
+    {
+      "id": "bf24148f-e9ca-438a-a3a6-2e5f7b306e7a",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/user/{user}",
+      "method": "GET",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "get_user",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.124012Z"
+    },
+    {
+      "id": "e9a012af-7f50-4ff4-ac6a-9b752f9c3e46",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/widget",
+      "method": "POST",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "create_widget_reservation",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T11:08:09.124074Z"
+    }
+  ]
+}

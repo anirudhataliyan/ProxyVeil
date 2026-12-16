@@ -1,0 +1,51 @@
+{
+  "report_id": "70400fad-3ab4-44bb-954c-0163e87e555a",
+  "generated_at": "2026-12-16T11:02:25.107092+00:00",
+  "target": {
+    "name": "https://pentest-ground.com:9000/",
+    "base_url": "https://pentest-ground.com:9000"
+  },
+  "summary": {
+    "requests": 1,
+    "endpoints": 19,
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "rate_limit_headers": {
+      "limit": null,
+      "remaining": null,
+      "reset": null,
+      "retry_after": null
+    },
+    "mode": "passive-read-only"
+  },
+  "findings": [
+    {
+      "id": "42cdaec8-cc48-4e24-b05e-346200f692a2",
+      "title": "Missing browser security headers",
+      "endpoint": "https://pentest-ground.com:9000/",
+      "method": "GET",
+      "description": "The response did not include: content-security-policy, x-content-type-options, strict-transport-security, referrer-policy, permissions-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "https://pentest-ground.com:9000/"
+        },
+        "response": {
+          "status_code": 200,
+          "missing_headers": [
+            "content-security-policy",
+            "x-content-type-options",
+            "strict-transport-security",
+            "referrer-policy",
+            "permissions-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T11:02:25.105368Z"
+    }
+  ]
+}

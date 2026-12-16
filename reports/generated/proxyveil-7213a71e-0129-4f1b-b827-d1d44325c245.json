@@ -1,0 +1,49 @@
+{
+  "report_id": "7213a71e-0129-4f1b-b827-d1d44325c245",
+  "generated_at": "2026-12-16T09:45:37.182734+00:00",
+  "target": {
+    "name": "Local OWASP Juice Shop",
+    "base_url": "http://127.0.0.1:3000"
+  },
+  "summary": {
+    "requests": 1,
+    "endpoints": 0,
+    "http_status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "rate_limit_headers": {
+      "limit": null,
+      "remaining": null,
+      "reset": null,
+      "retry_after": null
+    },
+    "mode": "passive-read-only"
+  },
+  "findings": [
+    {
+      "id": "9bd50ef6-906a-4367-b740-a65a934f1e68",
+      "title": "Missing browser security headers",
+      "endpoint": "http://127.0.0.1:3000/",
+      "method": "GET",
+      "description": "The response did not include: content-security-policy, strict-transport-security, referrer-policy.",
+      "severity": "Low",
+      "confidence": "High",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:3000/"
+        },
+        "response": {
+          "status_code": 200,
+          "missing_headers": [
+            "content-security-policy",
+            "strict-transport-security",
+            "referrer-policy"
+          ]
+        }
+      },
+      "remediation": "Set the appropriate security headers for the API and its clients.",
+      "created_at": "2026-12-16T09:45:37.177795Z"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProxyVeil report - http://127.0.0.1:3000/</title>
+  <style>
+    body{font:16px/1.55 system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 24px;color:#182034}
+    h1{margin-bottom:4px}small,.muted{color:#667085}.summary{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+    .card{padding:16px 20px;border:1px solid #e5e8ef;border-radius:12px;min-width:120px}
+    article{border:1px solid #e5e8ef;border-left:4px solid #aeb8ca;border-radius:10px;padding:16px 20px;margin:14px 0}
+    article[data-severity="High"],article[data-severity="Critical"]{border-left-color:#e35d6a}
+    article[data-severity="Medium"]{border-left-color:#e9a23b}
+    code{background:#f1f3f8;padding:2px 6px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <h1>ProxyVeil assessment report</h1>
+  <p class="muted">http://127.0.0.1:3000/ · http://127.0.0.1:3000 · 2026-12-16T10:27:48.173678+00:00</p>
+  <section class="summary">
+    <div class="card"><strong>1</strong><br><small>Read-only requests</small></div>
+    <div class="card"><strong>10</strong><br><small>Inventoried endpoints</small></div>
+    <div class="card"><strong>1</strong><br><small>Observations</small></div>
+  </section>
+  <h2>Findings and observations</h2>
+  
+    
+    <article data-severity="Low">
+      <strong>Low · Missing browser security headers</strong>
+      <p>The response did not include: content-security-policy, strict-transport-security, referrer-policy.</p>
+      <p><code>GET http://127.0.0.1:3000/</code></p>
+      <small>Needs Validation · High confidence</small>
+      <p><strong>Recommendation:</strong> Set the appropriate security headers for the API and its clients.</p>
+    </article>
+    
+  
+  <p class="muted">Observations are review prompts, not confirmed vulnerabilities. Static inventory reviews send no requests; passive inspections are read-only and do not establish exploitability.</p>
+</body>
+</html>

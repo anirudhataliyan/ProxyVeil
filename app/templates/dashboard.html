@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111522">
+  <title>ProxyVeil · API Security</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="ProxyVeil home">
+        <span class="brand-mark">P<span>V</span></span>
+        <span class="brand-copy"><strong>proxyveil</strong><small>API SECURITY</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-link" data-view="targets"><span class="nav-icon">◎</span> Targets <span class="nav-count" id="nav-target-count">0</span></button>
+        <button class="nav-link" data-view="endpoints"><span class="nav-icon">⌘</span> Endpoint inventory</button>
+        <button class="nav-link" data-view="findings"><span class="nav-icon">◈</span> Findings <span class="nav-count" id="nav-finding-count">0</span></button>
+        <button class="nav-link" data-view="activity"><span class="nav-icon">◷</span> Scan history</button>
+        <button class="nav-link" data-view="reports"><span class="nav-icon">▤</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="scope-card">
+          <span class="scope-dot"></span>
+        <div><strong>Scoped targets enabled</strong><small>Loopback + allowlist</small></div>
+        </div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span> Configuration</button>
+        <div class="user-card"><div class="avatar">PV</div><div><strong>Local workspace</strong><small>Community edition</small></div><span class="user-menu">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions"><span class="connection"><i></i> All systems operational</span><button class="icon-button" id="refresh-button" aria-label="Refresh dashboard" title="Refresh">↻</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">SECURITY POSTURE <span class="live-pill"><i></i> LOCAL</span></div><h1>Good afternoon<span class="heading-dot">.</span></h1><p class="subheading">Your APIs, made a little more transparent.</p></div>
+          <button class="button button-primary" data-action="add-target"><span>＋</span> Add a target</button>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-label">Targets monitored <span class="metric-icon purple">◎</span></div><strong id="metric-targets">0</strong><small>Registered loopback targets</small></article>
+          <article class="metric-card"><div class="metric-label">Endpoints inventoried <span class="metric-icon blue">⌘</span></div><strong id="metric-endpoints">0</strong><small>Suggested, imported, and custom</small></article>
+          <article class="metric-card"><div class="metric-label">Open observations <span class="metric-icon amber">◈</span></div><strong id="metric-findings">0</strong><small>Passive checks · needs review</small></article>
+          <article class="metric-card"><div class="metric-label">Inspections completed <span class="metric-icon green">✓</span></div><strong id="metric-scans">0</strong><small>Single-request, read-only runs</small></article>
+        </div>
+
+        <div class="section-grid">
+          <section class="panel targets-panel">
+            <div class="panel-heading"><div><h2>Your targets</h2><p>Local services registered for assessment</p></div><button class="text-button" data-view-link="targets">View all <span>→</span></button></div>
+            <div id="overview-targets" class="target-list"><div class="empty-state compact">No targets yet. Add a local service to begin.</div></div>
+          </section>
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Recent activity</h2><p>Latest local inspections</p></div><button class="text-button" data-view-link="activity">See history <span>→</span></button></div>
+            <div id="overview-activity" class="activity-list"><div class="empty-state compact">Your activity will appear here.</div></div>
+          </section>
+        </div>
+        <section class="banner">
+          <div class="banner-orb orb-one"></div><div class="banner-orb orb-two"></div>
+          <div class="banner-content"><span class="banner-kicker">GETTING STARTED</span><h2>Know your API surface.</h2><p>Register a local target, import its OpenAPI document, and build an inventory in seconds.</p><button class="button button-light" data-action="add-target">Set up your first target <span>→</span></button></div>
+          <div class="banner-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core"><span>PV</span><i></i></div><div class="art-node node-a"></div><div class="art-node node-b"></div><div class="art-node node-c"></div></div>
+        </section>
+        <p class="safety-note"><span>ⓘ</span> ProxyVeil inspects registered targets only. External hosts require exact allowlisting, HTTPS, and public DNS; each inspection makes one read-only request and does not save response bodies or secret values.</p>
+      </section>
+
+      <section class="view" id="view-targets">
+        <div class="page-heading"><div><div class="eyebrow">SCOPE MANAGEMENT</div><h1>Targets<span class="heading-dot">.</span></h1><p class="subheading">Loopback is enabled by default; external HTTPS hosts require an exact configured allowlist entry.</p></div><button class="button button-primary" data-action="add-target">＋ Add a target</button></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Registered targets</h2><p>Import a spec or run a passive inspection</p></div><span class="scope-tag"><i></i> Scoped targets</span></div><div id="target-list" class="target-list"><div class="empty-state">Loading targets…</div></div></section>
+      </section>
+
+      <section class="view" id="view-endpoints">
+        <div class="page-heading"><div><div class="eyebrow">API DISCOVERY</div><h1>Endpoint inventory<span class="heading-dot">.</span></h1><p class="subheading">Catalog suggestions are unverified; import a spec or add your own routes.</p></div><div class="heading-actions"><button class="button button-quiet" data-action="analyze-har">Analyze HAR</button><button class="button button-quiet" data-action="review-inventory">Review API spec</button><button class="button button-quiet" data-action="add-suggestions">＋ Common endpoints</button><button class="button button-quiet" data-action="add-endpoint">＋ Add endpoint</button><button class="button button-primary" data-action="import-spec">⇧ Import OpenAPI</button></div></div>
+        <section class="panel">
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="endpoint-search" type="search" placeholder="Search paths or operations"></label><select id="method-filter" aria-label="Filter by method"><option value="">All methods</option><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><select id="target-filter" aria-label="Filter by target"><option value="">All targets</option></select><span class="toolbar-note">Spec review is static; it sends no requests.</span></div>
+          <div class="table-wrap"><table><thead><tr><th>METHOD</th><th>PATH</th><th>OPERATION</th><th>SOURCE</th><th>AUTH</th><th>PARAMETERS</th></tr></thead><tbody id="endpoint-rows"><tr><td colspan="6" class="empty-cell">No endpoints in this inventory.</td></tr></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-findings">
+        <div class="page-heading"><div><div class="eyebrow">REVIEW QUEUE</div><h1>Findings<span class="heading-dot">.</span></h1><p class="subheading">Passive observations for a human to validate.</p></div><div class="filters"><select id="severity-filter" aria-label="Filter by severity"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>Info</option></select></div></div>
+        <div id="finding-list" class="finding-list"><div class="empty-state">No observations yet. Run a read-only inspection on a registered target.</div></div>
+      </section>
+
+      <section class="view" id="view-activity">
+        <div class="page-heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1>Scan history<span class="heading-dot">.</span></h1><p class="subheading">A clear record of every passive inspection.</p></div></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Recent runs</h2><p>Each run sends one GET request to the target root</p></div></div><div id="history-list" class="activity-list"><div class="empty-state">No inspections completed.</div></div></section>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><div><div class="eyebrow">EXPORT CENTER</div><h1>Reports<span class="heading-dot">.</span></h1><p class="subheading">Sanitized JSON and HTML snapshots stored in reports/generated/.</p></div></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Generated reports</h2><p>Evidence contains metadata only; response bodies are not retained</p></div></div><div id="report-list" class="report-list"><div class="empty-state">Reports will be listed here after an inspection.</div></div></section>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><div class="eyebrow">WORKSPACE</div><h1>Configuration<span class="heading-dot">.</span></h1><p class="subheading">Local defaults and safe operating boundaries.</p></div></div>
+        <section class="panel settings-panel">
+          <div class="setting-row"><div><strong>Assessment scope</strong><p>Loopback is allowed. External targets require exact-host allowlisting, HTTPS, and public DNS resolution.</p></div><span class="setting-value"><i></i> Enforced</span></div>
+          <div class="setting-row"><div><strong>Inspection mode</strong><p>One GET request to the registered base URL; redirects are not followed.</p></div><span class="setting-value"><i></i> Passive</span></div>
+          <div class="setting-row"><div><strong>Evidence handling</strong><p>Secret-like keys are redacted; response body values are excluded from reports.</p></div><span class="setting-value"><i></i> Redacted</span></div>
+          <div class="setting-row"><div><strong>Report storage</strong><p>Generated artifacts are written to <code>reports/generated/</code>.</p></div><span class="setting-value">Local files</span></div>
+          <div class="setting-row"><div><strong>App version</strong><p>ProxyVeil foundation · staged roadmap surfaces included</p></div><span class="version-tag">v0.1.0</span></div>
+        </section>
+      </section>
+
+      <footer class="footer"><span>ProxyVeil <b>·</b> Expose what your API hides.</span><span>Built for authorized testing <b>·</b> v0.1</span></footer>
+    </main>
+  </div>
+
+  <dialog id="target-dialog" class="modal">
+    <form id="target-form" method="dialog">
+      <div class="modal-header"><div><span class="eyebrow">NEW LOCAL TARGET</span><h2>Connect a service</h2></div><button type="button" class="close-button" data-close-dialog aria-label="Close">×</button></div>
+      <p class="modal-copy">Loopback targets are always allowed. To add an external target, configure its exact hostname in <code>PROXYVEIL_ALLOWED_TARGET_HOSTS</code>; external targets must use HTTPS and resolve to public IP addresses.</p>
+      <label class="field-label">Display name<input name="name" required maxlength="120" placeholder="My local API"></label>
+      <label class="field-label">Base URL<input name="base_url" required type="url" placeholder="http://127.0.0.1:3000"></label>
+      <div class="form-error" id="target-error"></div>
+      <div class="modal-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Add target</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="import-dialog" class="modal">
+    <form id="import-form" method="dialog">
+      <div class="modal-header"><div><span class="eyebrow">API DISCOVERY</span><h2>Import OpenAPI</h2></div><button type="button" class="close-button" data-close-dialog aria-label="Close">×</button></div>
+      <p class="modal-copy">Choose a registered target and upload an OpenAPI 3.x JSON or YAML file (size limit applies).</p>
+      <label class="field-label">Target<select name="target_id" required id="import-target"></select></label>
+      <label class="field-label">Specification<input name="spec" type="file" accept=".json,.yaml,.yml,application/json,text/yaml" required></label>
+      <div class="form-error" id="import-error"></div>
+      <div class="modal-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Import inventory</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="endpoint-dialog" class="modal">
+    <form id="endpoint-form" method="dialog">
+      <div class="modal-header"><div><span class="eyebrow">CUSTOM INVENTORY</span><h2>Add an endpoint</h2></div><button type="button" class="close-button" data-close-dialog aria-label="Close">×</button></div>
+      <p class="modal-copy">This only adds an inventory record. ProxyVeil will not send a request to the endpoint.</p>
+      <label class="field-label">Target<select name="target_id" required id="endpoint-target"></select></label>
+      <div class="field-pair"><label class="field-label">Method<select name="method" required><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>OPTIONS</option><option>HEAD</option></select></label><label class="field-label">Path<input name="path" required maxlength="2048" placeholder="/api/v1/items/{id}"></label></div>
+      <label class="field-label">Summary<input name="summary" maxlength="500" placeholder="Describe this operation"></label>
+      <div class="checkbox-row"><label><input type="checkbox" name="auth_required"> Authentication required</label><label><input type="checkbox" name="body_required"> Request body required</label></div>
+      <div class="form-error" id="endpoint-error"></div>
+      <div class="modal-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Add endpoint</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="suggestions-dialog" class="modal">
+    <form id="suggestions-form" method="dialog">
+      <div class="modal-header"><div><span class="eyebrow">STARTER CATALOG</span><h2>Add common endpoints</h2></div><button type="button" class="close-button" data-close-dialog aria-label="Close">×</button></div>
+      <p class="modal-copy">Adds any missing common route suggestions to the selected target. These are examples only, not discovered or verified endpoints.</p>
+      <label class="field-label">Target<select name="target_id" required id="suggestions-target"></select></label>
+      <div class="form-error" id="suggestions-error"></div>
+      <div class="modal-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Add missing suggestions</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="har-dialog" class="modal">
+    <form id="har-form" method="dialog">
+      <div class="modal-header"><div><span class="eyebrow">OFFLINE TRAFFIC REVIEW</span><h2>Analyze a HAR capture</h2></div><button type="button" class="close-button" data-close-dialog aria-label="Close">×</button></div>
+      <p class="modal-copy">Export a HAR file from browser DevTools for this target and upload it here. ProxyVeil analyzes the file locally and sends no requests. Credentials and response/request values are discarded; only route and field-name evidence is saved.</p>
+      <label class="field-label">Target<select name="target_id" required id="har-target"></select></label>
+      <label class="field-label">HAR file<input name="capture" type="file" accept=".har,application/json" required></label>
+      <div class="form-error" id="har-error"></div>
+      <div class="modal-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Analyze captured traffic</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="/static/dashboard.js" defer></script>
+</body>
+</html>

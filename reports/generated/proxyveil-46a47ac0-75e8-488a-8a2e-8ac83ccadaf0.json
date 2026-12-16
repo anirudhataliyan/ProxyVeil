@@ -1,0 +1,157 @@
+{
+  "report_id": "46a47ac0-75e8-488a-8a2e-8ac83ccadaf0",
+  "generated_at": "2026-12-16T10:37:26.585699+00:00",
+  "target": {
+    "name": "Unreachable local API",
+    "base_url": "http://127.0.0.1:9"
+  },
+  "summary": {
+    "requests": 0,
+    "endpoints": 2,
+    "observations": 7,
+    "mode": "openapi-static-review",
+    "note": "Review prompts only; no target requests were sent and no vulnerability was confirmed."
+  },
+  "findings": [
+    {
+      "id": "30880a69-304f-47f8-9144-5a9231ae8bc8",
+      "title": "API3: Writable-property authorization review",
+      "endpoint": "/api/v1/admin/users",
+      "method": "POST",
+      "description": "This operation accepts a request body. The imported inventory does not establish property-level authorization.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "createAdminUser",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Review writable fields against the caller's role and verify sensitive properties cannot be changed or returned without authorization.",
+      "created_at": "2026-12-16T10:37:26.585547Z"
+    },
+    {
+      "id": "f53fba8c-b8f5-457e-9b2c-082f3407b5ea",
+      "title": "API5: Function-level authorization review",
+      "endpoint": "/api/v1/admin/users",
+      "method": "POST",
+      "description": "The route name suggests a privileged or administrative function.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "createAdminUser",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Verify the documented role policy and manually confirm only authorized roles can invoke this operation.",
+      "created_at": "2026-12-16T10:37:26.585590Z"
+    },
+    {
+      "id": "a56e4feb-25bd-40f7-96c8-79942a2d70bd",
+      "title": "API8/9: Configuration and inventory review",
+      "endpoint": "/api/v1/admin/users",
+      "method": "POST",
+      "description": "The route name suggests a debug, test, internal, legacy, or versioned operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "createAdminUser",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm this route is intended for the current deployment, documented, access-controlled, and not an obsolete API surface.",
+      "created_at": "2026-12-16T10:37:26.585607Z"
+    },
+    {
+      "id": "37280561-fd2d-45a6-b23b-e0a9e2e65edc",
+      "title": "API2/5: Declared-public operation review",
+      "endpoint": "/api/v1/admin/users",
+      "method": "POST",
+      "description": "The API description does not declare authentication for this operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "createAdminUser",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm the operation is intentionally public and that its data and behavior are appropriate for anonymous callers.",
+      "created_at": "2026-12-16T10:37:26.585620Z"
+    },
+    {
+      "id": "0ed491ae-b27d-4dbb-a03b-8b88a1c1d61b",
+      "title": "API1: Object-level authorization review",
+      "endpoint": "/api/v1/users/{userId}",
+      "method": "GET",
+      "description": "The route contains an object identifier. Confirm the API authorizes access to each referenced object for the current principal.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "readUser",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Use two controlled test accounts and objects to manually verify ownership checks; do not infer a flaw from the route shape alone.",
+      "created_at": "2026-12-16T10:37:26.585662Z"
+    },
+    {
+      "id": "fff2d225-f820-45f5-b913-312bb75a8fb0",
+      "title": "API4: Resource-consumption limits review",
+      "endpoint": "/api/v1/users/{userId}",
+      "method": "GET",
+      "description": "A pagination-size parameter is present, but its maximum is not recorded in the endpoint inventory.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "readUser",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm server-side page-size caps, request budgets, and concurrency controls. This review sends no load.",
+      "created_at": "2026-12-16T10:37:26.585676Z"
+    },
+    {
+      "id": "683da605-3e6f-4c5e-8024-31d4ecce10f1",
+      "title": "API8/9: Configuration and inventory review",
+      "endpoint": "/api/v1/users/{userId}",
+      "method": "GET",
+      "description": "The route name suggests a debug, test, internal, legacy, or versioned operation.",
+      "severity": "Info",
+      "confidence": "Low",
+      "status": "Needs Validation",
+      "evidence": {
+        "request": {},
+        "response": {
+          "source": "openapi",
+          "operation_id": "readUser",
+          "analysis": "static OpenAPI inventory review; no target request made"
+        }
+      },
+      "remediation": "Confirm this route is intended for the current deployment, documented, access-controlled, and not an obsolete API surface.",
+      "created_at": "2026-12-16T10:37:26.585687Z"
+    }
+  ]
+}

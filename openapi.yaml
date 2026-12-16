@@ -1,0 +1,315 @@
+info:
+  description: Vulnerable API
+  title: Vulnerable API
+  version: '0.1'
+openapi: 3.0.1
+paths:
+  /:
+    get:
+      description: Description
+      operationId: get_description
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                type: string
+          description: HTML content generated successfully
+      summary: Generate HTML content
+      x-openapi-router-controller: vAPI
+  /eval:
+    get:
+      description: Evaluate a string
+      operationId: evaluate_str
+      parameters:
+      - example: THISISATOKEN
+        in: header
+        name: X-Auth-Token
+        schema:
+          type: string
+      - in: query
+        name: s
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Successful command
+      x-openapi-router-controller: vAPI
+  /help:
+    get:
+      description: Description
+      operationId: get_help
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                type: string
+          description: HTML content generated successfully
+      summary: Generate HTML help content
+      x-openapi-router-controller: vAPI
+  /search:
+    post:
+      description: Search for a user
+      operationId: search
+      requestBody:
+        content:
+          application/xml:
+            examples:
+              '0':
+                value: |-
+                  <?xml version="1.0" encoding="UTF-8" ?>
+                  <root>
+                    <user>username</user>
+                  </root>
+            schema:
+              properties:
+                user:
+                  type: string
+              type: object
+      responses:
+        '200':
+          content:
+            application/xml:
+              schema:
+                type: string
+          description: Search response
+      x-openapi-router-controller: vAPI
+  /tokens:
+    post:
+      description: Authenticate
+      operationId: get_token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                password:
+                  type: string
+                username:
+                  type: string
+              type: object
+      responses:
+        '200':
+          content:
+            application/json:
+              examples: {}
+              schema:
+                type: string
+          description: Authentication response
+        '400':
+          content:
+            application/problem+json:
+              schema:
+                type: string
+          description: Invalid input
+        '401':
+          content:
+            application/json:
+              examples:
+                '0':
+                  value: |-
+                    {
+                      "error": {
+                        "message": "username  not found"
+                      }
+                    }
+              schema:
+                type: string
+          description: Unauthorized
+      x-openapi-router-controller: vAPI
+  /uptime/{flag}:
+    get:
+      description: Flag for uptime
+      operationId: display_uptime_flag
+      parameters:
+      - in: path
+        name: flag
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              examples: {}
+              schema:
+                type: string
+          description: Auto generated using Swagger Inspector
+        '404':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Not found
+      x-openapi-router-controller: vAPI
+  /user:
+    post:
+      description: Auto generated using Swagger Inspector
+      operationId: create_user
+      parameters:
+      - example: THISISATOKEN
+        in: header
+        name: X-Auth-Token
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                password:
+                  type: string
+                username:
+                  type: string
+              type: object
+      responses:
+        '200':
+          content:
+            application/json:
+              examples:
+                '0':
+                  value: '{"response": {"error": {"message": "must provide valid admin
+                    token"}}}'
+              schema:
+                properties:
+                  response:
+                    properties:
+                      error:
+                        properties:
+                          message:
+                            type: string
+                        type: object
+                    type: object
+                type: object
+          description: Auto generated using Swagger Inspector
+        '400':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Invalid input
+        '401':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthenticated
+        '403':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthorized
+      x-openapi-router-controller: vAPI
+  /user/{user}:
+    get:
+      operationId: get_user
+      parameters:
+      - description: User account
+        in: path
+        name: user
+        required: true
+        schema:
+          type: string
+      - example: THISISATOKEN
+        in: header
+        name: X-Auth-Token
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              examples:
+                '0':
+                  value: '{"response": {"error": {"message": "token id THISISATOKEN
+                    not found"}}}'
+              schema:
+                properties:
+                  response:
+                    properties:
+                      error:
+                        properties:
+                          message:
+                            type: string
+                        type: object
+                    type: object
+                type: object
+          description: Auto generated using Swagger Inspector
+        '400':
+          content:
+            application/problem+json:
+              schema:
+                type: string
+          description: Invalid input
+        '401':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthenticated
+        '403':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Not found
+      x-openapi-router-controller: vAPI
+  /widget:
+    post:
+      description: Make widget reservation
+      operationId: create_widget_reservation
+      parameters:
+      - example: THISISATOKEN
+        in: header
+        name: X-Auth-Token
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+              type: object
+      responses:
+        '200':
+          content:
+            application/json:
+              examples: {}
+              schema:
+                type: string
+          description: Successful widget reservation
+        '400':
+          content:
+            application/problem+json:
+              schema:
+                type: string
+          description: Invalid input
+        '401':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthenticated
+        '403':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: Unauthorized
+      x-openapi-router-controller: vAPI
+servers:
+- url: ''
