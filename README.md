@@ -82,7 +82,3 @@ docker run --rm -p 127.0.0.1:8000:8000 \
 ```
 
 The dashboard has no user authentication yet. Keep the port bound to loopback and use the container only for local development.
-
-## Version roadmap status
-
-The Day 1–7 MVP foundation is implemented for inventory, passive checks, storage, dashboard, reports, tests, and packaging. The v0.2/v0.3/v1.0 extensibility and CI foundations are present. Active BOLA, mass-assignment, authentication-profile, and API-fuzzing workflows are intentionally not included: they need explicit authorization, controlled test accounts, and safeguards beyond a general unattended scanner. v0.4 AI analysis is not enabled; reports currently use deterministic remediation guidance.
